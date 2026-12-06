@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케이화투 받기</title>
+<meta name="description" content="케이화투 — 3D 고스톱·맞고. 플레이 스토어 테스터 신청과 직접 설치 안내.">
+<style>
+/* ============================================================
+   AosAppCreater — 보고 페이지 표준 테마  "Quiet Sheet"  v1
+   원본(레퍼런스 구현): https://ssallem.github.io/penna-app/
+   ------------------------------------------------------------
+   이 파일이 테마의 SSOT다. 각 보고 페이지는 이 CSS를 <style>에
+   인라인 복사해 단일 파일로 배포한다(메일·GitHub Pages 공유용).
+   수정할 일이 생기면 반드시 이 파일을 먼저 고치고 페이지에 반영한다.
+
+   원칙 — 카드를 쓰지 않는다.
+   배경 채운 박스·둥근 모서리·그림자 대신 헤어라인 괘선으로만 구분한다.
+   숫자는 Space Grotesk(tnum), 본문은 Pretendard. 단칸 672px.
+   ============================================================ */
+
+:root{
+  --paper:#FAF9F7; --ink:#211E1A; --sub:#6F6A62; --line:#DFD9D1;
+  --accent:#0A6BBD; --mint:#1E836B; --rule:#211E1A;
+  --amber:#A8730B; --rust:#A8443A;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#171512; --ink:#EDE9E3; --sub:#A39C90; --line:#35312A;
+    --accent:#7FC0F5; --mint:#5ECBB0; --rule:#EDE9E3;
+    --amber:#D9A441; --rust:#E8877C;
+  }
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Pretendard","Malgun Gothic",sans-serif;
+  font-size:16.5px; line-height:1.85; letter-spacing:-.006em;
+  padding:0 22px 96px; hanging-punctuation:first;
+}
+.sheet{max-width:672px;margin:0 auto}
+.num{font-family:"Space Grotesk",monospace;font-feature-settings:"tnum";font-weight:500;letter-spacing:0}
+
+/* masthead */
+header{padding:64px 0 0}
+.mark{width:26px;height:2px;background:var(--rule);margin-bottom:26px}
+.kicker{font-size:.71rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);font-weight:600}
+h1{font-weight:600;font-size:2.3rem;line-height:1.22;letter-spacing:-.035em;margin:12px 0 0}
+h1 span{color:var(--accent)}
+.standfirst{margin-top:18px;color:var(--sub);font-size:1.02rem}
+.dateline{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;color:var(--sub)}
+
+/* sections — thin tick instead of numbers */
+section{margin-top:56px}
+section::before{content:"";display:block;width:18px;height:1px;background:var(--rule);margin-bottom:18px;opacity:.55}
+h2{font-weight:600;font-size:1.3rem;letter-spacing:-.025em;margin-bottom:3px}
+.subtle{color:var(--sub);font-size:.87rem;margin-bottom:14px}
+p{margin-top:14px;text-wrap:pretty}
+p.first{margin-top:10px}
+strong{font-weight:600}
+
+/* spec band — 대시보드 수치. 카드 대신 괘선 밴드 */
+.spec{border-top:1px solid var(--rule);border-bottom:1px solid var(--line);margin-top:26px}
+.spec dl{display:flex;flex-wrap:wrap}
+.spec div{flex:1 1 33%;min-width:110px;padding:14px 14px 14px 0;border-bottom:1px solid var(--line)}
+.spec div:nth-child(n+4){border-bottom:none}
+.spec dt{font-size:.69rem;letter-spacing:.11em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.spec dd{font-size:1.3rem;margin-top:2px;font-weight:500}
+.spec .unit{font-size:.8rem;color:var(--sub);font-family:"Pretendard","Malgun Gothic",sans-serif}
+
+/* figures */
+figure{margin-top:26px}
+figure img{width:100%;display:block;border:1px solid var(--line)}
+figcaption{font-size:.85rem;color:var(--sub);margin-top:9px}
+.pair{display:flex;gap:14px}
+.pair figure{margin-top:0;flex:1}
+.duo{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start;margin-top:30px}
+.duo.flip{grid-template-columns:1fr 1.15fr}
+.duo.flip .txt{order:-1}
+.duo h3{font-weight:600;font-size:1rem;margin-bottom:2px;letter-spacing:-.02em}
+.duo p{margin-top:6px;font-size:.93rem;color:var(--sub)}
+.strip{display:flex;gap:12px;overflow-x:auto;margin-top:26px;padding-bottom:6px;scroll-snap-type:x mandatory}
+.strip figure{margin-top:0;flex:0 0 132px;scroll-snap-align:start}
+.strip figcaption{font-size:.77rem}
+@media (max-width:560px){.duo,.duo.flip{grid-template-columns:1fr}.duo.flip .txt{order:0}}
+
+/* margin note — 강조 문단. 배경 없이 왼쪽 괘선만 */
+.note{border-left:2px solid var(--accent);padding:2px 0 2px 16px;margin-top:26px;color:var(--sub);font-size:.93rem}
+.note b{color:var(--ink);font-weight:600}
+.note.warn{border-left-color:var(--amber)}
+.note.bad{border-left-color:var(--rust)}
+
+/* 인용 — 외부 문서 원문 */
+.quote{border-left:1px solid var(--line);padding-left:16px;margin-top:20px;color:var(--sub);font-size:.93rem;font-style:italic}
+.quote cite{display:block;font-style:normal;font-size:.78rem;margin-top:7px}
+
+/* name block — 이름 유래·탈락 후보 (루트 CLAUDE.md 규칙) */
+.name{margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.name .word{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:2rem;letter-spacing:-.02em;line-height:1}
+.name .gloss{color:var(--sub);font-size:.86rem;margin-top:6px}
+.cands{margin-top:16px;font-size:.9rem}
+.cands div{display:flex;gap:12px;padding:7px 0;border-top:1px solid var(--line);color:var(--sub)}
+.cands div:first-child{border-top:none}
+.cands b{flex:0 0 74px;color:var(--ink);font-weight:600}
+
+/* measures */
+table{width:100%;border-collapse:collapse;margin-top:22px;font-size:.92rem}
+caption{text-align:left;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sub);font-weight:600;padding-bottom:8px}
+th,td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{border-bottom:1px solid var(--rule);font-weight:600;font-size:.78rem;color:var(--sub)}
+td.r,th.r{text-align:right}
+td.r.num,td.num.r{white-space:nowrap}   /* 우측정렬 수치는 줄바꿈 금지 */
+td.was{color:var(--sub);text-decoration:line-through;text-decoration-thickness:1px}
+td.now{color:var(--mint)}
+
+/* verdict — 가능/부분/불가 판정. 알약 대신 색점 + 텍스트 */
+.v{font-weight:600;white-space:nowrap}
+.v::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;background:currentColor;vertical-align:1.5px}
+.v-ok{color:var(--mint)} .v-mid{color:var(--amber)} .v-no{color:var(--rust)}
+
+/* hanging lists */
+.items{margin-top:16px}
+.items li{list-style:none;padding-left:22px;text-indent:-22px;margin-bottom:9px}
+.items li::before{content:"—";color:var(--sub);padding-right:9px}
+.items li b{font-weight:600}
+
+/* sequence — 순서가 있는 단계. 번호는 여백에 매단다 */
+.seq{margin-top:18px;list-style:none;counter-reset:sq}
+.seq li{counter-increment:sq;position:relative;padding-left:38px;margin-bottom:16px}
+.seq li::before{
+  content:counter(sq);position:absolute;left:0;top:0;
+  font-family:"Space Grotesk",monospace;font-weight:500;font-size:.95rem;
+  color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:1px;
+}
+.seq b{font-weight:600;display:block}
+.seq .when{font-size:.8rem;color:var(--accent);font-weight:600}
+.seq p{margin-top:3px;font-size:.92rem;color:var(--sub)}
+
+footer{margin-top:64px;padding-top:14px;border-top:1px solid var(--line);color:var(--sub);font-size:.79rem}
+footer p{margin-top:8px}
+a{color:var(--accent);text-underline-offset:3px}
+
+/* 행동 줄 — 랜딩 페이지의 큰 누름 링크(신청·내려받기). 채우지 않고 위아래 괘선만 */
+.act{display:block;position:relative;margin-top:22px;padding:15px 30px 14px 0;border-top:2px solid var(--rule);border-bottom:1px solid var(--line);
+  color:var(--ink);font-weight:600;font-size:1.08rem;text-decoration:none}
+.act::after{content:"→";position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:1.2rem}
+.act span{display:block;margin-top:2px;font-weight:400;font-size:.84rem;color:var(--sub)}
+
+@media print{
+  body{padding:0}
+  .strip{overflow:visible;flex-wrap:wrap}
+  section{break-inside:avoid}
+  table,.name,.spec{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <div class="mark"></div>
+  <p class="kicker">케이화투 받기</p>
+  <h1>케이화투 <span>3D 고스톱 · 맞고</span></h1>
+  <p class="standfirst">손에 잡힐 듯한 3D 화투패로 치는 맞고와 3인 고스톱입니다. 큰 글씨로 부모님도 편하게, 같은 와이파이나 카카오톡 초대로 가족·친구와 한 판. 이름은 한국(K)의 화투에서 왔습니다.</p>
+  <p class="dateline">무료 · 광고와 결제 없음 · Android 7.1 이상 · 만 18세 이상</p>
+</header>
+
+<figure>
+  <img src="img/title.jpg" alt="케이화투 첫 화면" loading="lazy">
+</figure>
+
+<section>
+  <h2>1. 플레이 스토어로 받기 <span class="subtle">추천</span></h2>
+  <p class="first">테스터로 등록된 구글 계정만 받을 수 있습니다. 등록되면 플레이 스토어가 설치와 업데이트를 알아서 해 주고, 휴대폰 보안 설정을 바꿀 필요가 없습니다.</p>
+  <a class="act" id="apply" href="mailto:ssallem@kakao.com?subject=%EC%BC%80%EC%9D%B4%ED%99%94%ED%88%AC%20%ED%85%8C%EC%8A%A4%ED%84%B0%20%EC%8B%A0%EC%B2%AD">테스터 신청하기<span>메일 앱이 열리면 '보내기'만 누르세요</span></a>
+  <ol class="seq">
+    <li><b>신청 메일 보내기</b><p>위 줄을 누르면 신청 메일이 미리 채워져 열립니다. 메일 앱이 여러 개라면 <strong>Gmail</strong>을 고르세요. 보내는 주소가 플레이 스토어에서 쓰는 구글 계정이어야 등록할 수 있습니다.</p></li>
+    <li><b>등록 연락 기다리기</b><p>보낸 주소를 테스터 목록에 넣고 알려 드립니다.</p></li>
+    <li><b>참여하고 설치하기</b><p>등록 연락을 받으면 아래 줄을 열어 '초대 수락'을 누르고, 이어지는 플레이 스토어 화면에서 설치합니다. 등록 전에는 "초대되지 않았다"는 안내가 나옵니다.</p></li>
+  </ol>
+  <a class="act" href="https://play.google.com/apps/internaltest/4701222782607791601">플레이 스토어 테스트 참여<span>등록된 뒤에 여세요</span></a>
+  <p class="note">메일이 열리지 않으면 Gmail에서 <b>ssallem@kakao.com</b>으로 제목 "케이화투 테스터 신청"을 보내 주세요.</p>
+</section>
+
+<section>
+  <h2>2. 파일로 직접 받기</h2>
+  <p class="first">등록 없이 바로 받을 수 있지만, 휴대폰 보안 설정을 잠시 바꿔야 합니다. 업데이트는 앱 안의 업데이트 창으로 받습니다.</p>
+  <a class="act" href="https://github.com/ssallem/K-GoStop-Releases/releases/latest/download/K-GoStop.apk">설치 파일 내려받기<span>K-GoStop.apk · 최신 버전</span></a>
+  <ol class="seq">
+    <li><b>갤럭시라면 '보안 위험 자동 차단' 끄기</b><p><strong>설정 → 보안 및 개인정보 보호 → 보안 위험 자동 차단</strong>을 끕니다. 켜져 있으면 설치와 앱 안 업데이트가 막힙니다.</p></li>
+    <li><b>내려받은 파일 열기</b><p>"이 출처의 앱 설치 허용"을 물으면 허용한 뒤 설치를 누릅니다.</p></li>
+    <li><b>설치가 끝나면</b><p>보안 위험 자동 차단은 다시 켜도 됩니다. 다만 다음 업데이트 때 다시 꺼야 합니다.</p></li>
+  </ol>
+  <p class="note warn">두 방법은 서명이 달라 한 휴대폰에 함께 깔리지 않습니다. 파일로 받은 앱을 쓰다가 플레이 스토어로 옮기려면 먼저 앱을 지워야 하고, 이때 보유금과 전적이 처음으로 돌아갑니다.</p>
+</section>
+
+<footer>
+  <p><a href="privacy/">개인정보처리방침</a> · 문의 <a href="mailto:ssallem@kakao.com">ssallem@kakao.com</a></p>
+  <p>게임 속 보유금은 점수일 뿐이며 사고팔거나 현금으로 바꿀 수 없습니다.</p>
+</footer>
+</div>
+<script>
+(function () {
+  var subject = '케이화투 테스터 신청';
+  var body = '케이화투 플레이 스토어 테스터로 신청합니다.\n\n이름(별명): \n\n※ 이 메일을 보내는 구글 계정이 테스터로 등록됩니다.';
+  document.getElementById('apply').href = 'mailto:ssallem@kakao.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+})();
+</script>
+</body>
+</html>
